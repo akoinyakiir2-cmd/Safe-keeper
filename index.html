@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAFEKEEP</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080e1b;color:white;font-family:Arial,sans-serif;padding:20px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:35px}
+.logo{background:#35d6a0;color:#071a16;padding:12px;border-radius:12px;font-weight:bold;font-size:22px}
+h1{font-size:22px;letter-spacing:2px}
+p{color:#a5b2c7}
+.card{background:#142139;border:1px solid #293a53;border-radius:18px;padding:22px;margin-bottom:18px}
+.balance{background:linear-gradient(135deg,#145047,#102638)}
+.amount{font-size:32px;font-weight:bold;margin:15px 0}
+button,select,input{padding:13px;border-radius:10px;border:0;font-size:15px}
+button{background:#35d6a0;color:#06251c;font-weight:bold;cursor:pointer;margin:5px 3px 0 0}
+input,select{background:#091323;color:white;border:1px solid #34445e;width:100%;margin:7px 0}
+h2{font-size:18px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #293a53}
+.green{color:#35d6a0}
+small{color:#a5b2c7;line-height:1.6}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">S</div>
+<h1>SAFEKEEP</h1>
+</header>
+
+<h2>Welcome to SAFEKEEP</h2>
+<p>Your money. Your security. Your future.</p>
+
+<div class="card balance">
+<p>Total savings balance</p>
+<div class="amount" id="balance">UGX 250,000</div>
+<select id="currency" onchange="updateDisplay()">
+<option value="UGX">Ugandan Shillings (UGX)</option>
+<option value="KES">Kenyan Shillings (KES)</option>
+</select>
+</div>
+
+<div class="card">
+<h2>Manage your savings</h2>
+<input type="number" id="amount" placeholder="Enter amount">
+<button onclick="deposit()">+ Deposit</button>
+<button onclick="withdraw()">Withdraw</button>
+<p id="message"></p>
+</div>
+
+<div class="card">
+<h2>Account overview</h2>
+<div class="row"><span>Total deposited</span><strong id="deposited">250,000</strong></div>
+<div class="row"><span>Total withdrawn</span><strong id="withdrawn">0</strong></div>
+<div class="row"><span>Account status</span><strong class="green">DEMO</strong></div>
+</div>
+
+<div class="card">
+<h2>Transaction history</h2>
+<div id="history"><p>Welcome demo balance — 250,000</p></div>
+</div>
+
+<div class="card">
+<h2>My savings goals</h2>
+<p>Emergency fund</p>
+<div class="row"><span>Progress</span><strong>62%</strong></div>
+<p>New laptop</p>
+<div class="row"><span>Progress</span><strong>35%</strong></div>
+</div>
+
+<div class="card">
+<h2>Security notice</h2>
+<small>This is a demonstration application. No real money is deposited or withdrawn. Real payment services will require secure payment integration and appropriate financial licensing.</small>
+</div>
+
+<script>
+let balance=250000;
+let deposited=250000;
+let withdrawn=0;
+
+function format(n){
+return document.getElementById("currency").value+" "+n.toLocaleString();
+}
+function updateDisplay(){
+document.getElementById("balance").innerText=format(balance);
+document.getElementById("deposited").innerText=format(deposited);
+document.getElementById("withdrawn").innerText=format(withdrawn);
+}
+function deposit(){
+let n=Number(document.getElementById("amount").value);
+if(!Number.isFinite(n)||n<=0){alert("Enter a valid amount");return;}
+balance+=n;
+deposited+=n;
+addHistory("Demo deposit",n);
+updateDisplay();
+document.getElementById("message").innerText="Demo deposit recorded!";
+}
+function withdraw(){
+let n=Number(document.getElementById("amount").value);
+if(!Number.isFinite(n)||n<=0||n>balance){alert("Invalid amount or insufficient balance");return;}
+balance-=n;
+withdrawn+=n;
+addHistory("Demo withdrawal",-n);
+updateDisplay();
+document.getElementById("message").innerText="Demo withdrawal recorded!";
+}
+function addHistory(label,n){
+let item=document.createElement("p");
+item.innerText=label+" — "+format(Math.abs(n));
+document.getElementById("history").prepend(item);
+}
+updateDisplay();
+</script>
+</body>
+</html>
